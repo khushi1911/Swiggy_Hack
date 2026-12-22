@@ -11,3 +11,4 @@ python-jose[cryptography]
 alembic
 pytest
 httpx
+pip freeze > requirements.txt

@@ -9,7 +9,7 @@ from app.models import entities
 from app.api.routes import group_orders
 from app.api.routes import auth, users
 from app.api.routes import delivery, restaurant_orders
-
+from app.api.routes import admin, analytics
 app = FastAPI(
     title="Swiggy Campus API",
     description="Campus-focused food discovery and delivery platform",
@@ -37,6 +37,16 @@ app.include_router(
 )
 app.include_router(delivery.router, prefix=settings.API_V1_PREFIX)
 app.include_router(restaurant_orders.router, prefix=settings.API_V1_PREFIX)
+app.include_router(
+    admin.router,
+    prefix=settings.API_V1_PREFIX
+)
+
+app.include_router(
+    analytics.router,
+    prefix=settings.API_V1_PREFIX
+)
+
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=engine)
